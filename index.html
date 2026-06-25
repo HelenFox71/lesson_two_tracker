@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FitTrack — простой трекер тренировок. Записывайте упражнения, следите за прогрессом и историей нагрузок.">
-  <title>FitTrack — Трекер тренировок</title>
+  <meta name="description" content="Журнал тренировок FitTrack — добавляйте упражнения и просматривайте историю нагрузок.">
+  <title>Трекер — FitTrack</title>
   <link rel="stylesheet" href="assets/css/common.css">
-  <link rel="stylesheet" href="assets/css/landing.css">
+  <link rel="stylesheet" href="assets/css/tracker.css">
 </head>
 <body>
 
@@ -17,103 +17,127 @@
       <span>FitTrack</span>
     </a>
     <nav class="nav-links">
-      <a href="#features">Возможности</a>
-      <a href="#how-it-works">Как это работает</a>
-      <a href="tracker.html" class="btn btn-primary">Открыть трекер</a>
+      <a href="index.html">Главная</a>
+      <a href="tracker.html" class="active">Трекер</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="container">
-      <span class="hero-badge">Бесплатно · Без регистрации</span>
-      <h1>Отслеживайте тренировки<br>и растите с каждым подходом</h1>
-      <p class="hero-subtitle">
-        FitTrack помогает записывать упражнения, объём нагрузки и самочувствие.
-        Все данные хранятся локально в вашем браузере.
-      </p>
-      <div class="hero-actions">
-        <a href="tracker.html" class="btn btn-primary">Начать тренировку</a>
-        <a href="#features" class="btn btn-outline">Узнать больше</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-value" id="statTotal">0</div>
-          <div class="stat-label">записей в журнале</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="statVolume">0</div>
-          <div class="stat-label">кг суммарного объёма</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="features" id="features">
-    <div class="container">
-      <h2 class="section-title">Возможности</h2>
-      <p class="section-subtitle">Всё необходимое для контроля тренировочного процесса</p>
-      <div class="features-grid">
-        <div class="card feature-card">
-          <div class="feature-icon">📋</div>
-          <h3>Журнал тренировок</h3>
-          <p>Записывайте дату, тип, упражнение, подходы, повторения и рабочий вес в одной форме.</p>
-        </div>
-        <div class="card feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Автоматический объём</h3>
-          <p>Приложение само считает тренировочный объём: подходы × повторения × вес.</p>
-        </div>
-        <div class="card feature-card">
-          <div class="feature-icon">🌙</div>
-          <h3>Светлая и тёмная тема</h3>
-          <p>Комфортная работа днём и вечером — тема сохраняется между сессиями.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="steps" id="how-it-works">
-    <div class="container">
-      <h2 class="section-title">Как это работает</h2>
-      <p class="section-subtitle">Три простых шага до первой записи</p>
-      <div class="steps-grid">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Откройте трекер</h3>
-          <p>Перейдите на страницу приложения — регистрация не нужна.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Заполните форму</h3>
-          <p>Укажите упражнение, нагрузку и самочувствие после тренировки.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Следите за прогрессом</h3>
-          <p>История сохраняется автоматически и доступна в любой момент.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="container">
-      <div class="card">
-        <h2>Готовы к первой записи?</h2>
-        <p>Откройте трекер и добавьте сегодняшнюю тренировку — это займёт меньше минуты.</p>
-        <a href="tracker.html" class="btn btn-primary">Перейти к трекеру →</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
+<main class="page-content">
   <div class="container">
-    <p>FitTrack · Учебный проект · Данные хранятся в localStorage браузера</p>
+    <h1 class="page-title">Трекер тренировок</h1>
+    <p class="page-subtitle">Запишите сегодняшнюю тренировку — данные сохранятся автоматически</p>
+
+    <div class="stats-row">
+      <div class="card stat-card">
+        <div class="stat-card-value" id="trackerStatTotal">0</div>
+        <div class="stat-card-label">всего записей</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-value" id="trackerStatVolume">0</div>
+        <div class="stat-card-label">кг суммарного объёма</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-value" id="trackerStatLast">—</div>
+        <div class="stat-card-label">последняя тренировка</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <p class="card-title">Новая тренировка</p>
+
+      <div class="columns-grid">
+        <div class="column-section">
+          <h3>📅 Общее</h3>
+          <div class="field-group">
+            <label for="date">Дата</label>
+            <input type="date" id="date">
+          </div>
+          <div class="field-group">
+            <label for="workoutType">Тип тренировки</label>
+            <select id="workoutType">
+              <option>Силовая</option>
+              <option>Кардио</option>
+              <option>Растяжка</option>
+              <option>Функциональная</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="exercise">Упражнение *</label>
+            <input type="text" id="exercise" placeholder="Например: приседания">
+          </div>
+        </div>
+
+        <div class="column-section">
+          <h3>💪 Нагрузка</h3>
+          <div class="field-group">
+            <label for="sets">Подходы</label>
+            <input type="number" id="sets" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label for="reps">Повторения</label>
+            <input type="number" id="reps" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label for="weight">Вес (кг)</label>
+            <input type="number" id="weight" min="0" step="0.5" placeholder="0">
+          </div>
+        </div>
+
+        <div class="column-section">
+          <h3>📝 Заметки</h3>
+          <div class="field-group">
+            <label for="feeling">Самочувствие (1–10)</label>
+            <input type="number" id="feeling" min="1" max="10" placeholder="5">
+          </div>
+          <div class="field-group">
+            <label for="notes">Комментарий</label>
+            <textarea id="notes" placeholder="Заметки о тренировке..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" onclick="saveWorkout()">Сохранить тренировку</button>
+        <button class="btn-secondary" onclick="clearFormFields()">Очистить форму</button>
+      </div>
+      <p class="form-error" id="formError"></p>
+      <p class="form-success" id="formSuccess"></p>
+    </div>
+
+    <div class="card">
+      <div class="history-header">
+        <p class="card-title">История тренировок</p>
+        <button class="btn-secondary" onclick="clearAllWorkouts()" style="padding: 8px 16px; font-size: 0.85rem;">
+          Очистить историю
+        </button>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-state-icon">📭</div>
+        <p>Пока нет записей. Добавьте первую тренировку выше.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Тип</th>
+              <th>Упражнение</th>
+              <th>Подходы</th>
+              <th>Повторения</th>
+              <th>Вес</th>
+              <th>Объём</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
-</footer>
+</main>
 
 <button
   class="theme-toggle"
@@ -124,6 +148,6 @@
 >🌙</button>
 
 <script src="assets/js/theme.js"></script>
-<script src="assets/js/landing.js"></script>
+<script src="assets/js/tracker.js"></script>
 </body>
 </html>
