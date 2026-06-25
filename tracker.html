@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Журнал тренировок FitTrack — добавляйте упражнения и просматривайте историю нагрузок.">
+  <title>Трекер — FitTrack</title>
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/tracker.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🏋️</span>
+      <span>FitTrack</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="tracker.html" class="active">Трекер</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-content">
+  <div class="container">
+    <h1 class="page-title">Трекер тренировок</h1>
+    <p class="page-subtitle">Запишите сегодняшнюю тренировку — данные сохранятся автоматически</p>
+
+    <div class="stats-row">
+      <div class="card stat-card">
+        <div class="stat-card-value" id="trackerStatTotal">0</div>
+        <div class="stat-card-label">всего записей</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-value" id="trackerStatVolume">0</div>
+        <div class="stat-card-label">кг суммарного объёма</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-value" id="trackerStatLast">—</div>
+        <div class="stat-card-label">последняя тренировка</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <p class="card-title">Новая тренировка</p>
+
+      <div class="columns-grid">
+        <div class="column-section">
+          <h3>📅 Общее</h3>
+          <div class="field-group">
+            <label for="date">Дата</label>
+            <input type="date" id="date">
+          </div>
+          <div class="field-group">
+            <label for="workoutType">Тип тренировки</label>
+            <select id="workoutType">
+              <option>Силовая</option>
+              <option>Кардио</option>
+              <option>Растяжка</option>
+              <option>Функциональная</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="exercise">Упражнение *</label>
+            <input type="text" id="exercise" placeholder="Например: приседания">
+          </div>
+        </div>
+
+        <div class="column-section">
+          <h3>💪 Нагрузка</h3>
+          <div class="field-group">
+            <label for="sets">Подходы</label>
+            <input type="number" id="sets" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label for="reps">Повторения</label>
+            <input type="number" id="reps" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label for="weight">Вес (кг)</label>
+            <input type="number" id="weight" min="0" step="0.5" placeholder="0">
+          </div>
+        </div>
+
+        <div class="column-section">
+          <h3>📝 Заметки</h3>
+          <div class="field-group">
+            <label for="feeling">Самочувствие (1–10)</label>
+            <input type="number" id="feeling" min="1" max="10" placeholder="5">
+          </div>
+          <div class="field-group">
+            <label for="notes">Комментарий</label>
+            <textarea id="notes" placeholder="Заметки о тренировке..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" onclick="saveWorkout()">Сохранить тренировку</button>
+        <button class="btn-secondary" onclick="clearFormFields()">Очистить форму</button>
+      </div>
+      <p class="form-error" id="formError"></p>
+      <p class="form-success" id="formSuccess"></p>
+    </div>
+
+    <div class="card">
+      <div class="history-header">
+        <p class="card-title">История тренировок</p>
+        <button class="btn-secondary" onclick="clearAllWorkouts()" style="padding: 8px 16px; font-size: 0.85rem;">
+          Очистить историю
+        </button>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-state-icon">📭</div>
+        <p>Пока нет записей. Добавьте первую тренировку выше.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Тип</th>
+              <th>Упражнение</th>
+              <th>Подходы</th>
+              <th>Повторения</th>
+              <th>Вес</th>
+              <th>Объём</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<button
+  class="theme-toggle"
+  id="themeToggle"
+  onclick="toggleTheme()"
+  title="Переключить тему"
+  aria-label="Переключить светлую и тёмную тему"
+>🌙</button>
+
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/tracker.js"></script>
+</body>
+</html>

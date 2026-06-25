@@ -1,0 +1,275 @@
+/* ===== Страница трекера ===== */
+.page-content {
+  padding: 32px 0 80px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-card-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.column-section {
+  background: var(--bg-column);
+  border: 2px solid var(--border-column);
+  border-radius: 10px;
+  padding: 16px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.column-section:hover {
+  background: var(--bg-column-hover);
+}
+
+.column-section h3 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-column);
+}
+
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-save {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-save:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-column);
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-column);
+  color: var(--text-primary);
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin-top: 12px;
+  display: none;
+}
+
+.form-error.visible {
+  display: block;
+}
+
+.form-success {
+  color: var(--success);
+  font-size: 0.9rem;
+  margin-top: 12px;
+  display: none;
+}
+
+.form-success.visible {
+  display: block;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid var(--border-column);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--table-header);
+  color: var(--table-header-text);
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-right: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 10px 8px;
+  text-align: center;
+  border-right: 2px solid var(--border-column);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: background 0.3s;
+}
+
+td:last-child {
+  border-right: none;
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--table-row-even);
+}
+
+tbody tr:nth-child(odd) td {
+  background: var(--table-row-odd);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: var(--bg-column-hover);
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-delete:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.history-header .card-title {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .columns-grid,
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
